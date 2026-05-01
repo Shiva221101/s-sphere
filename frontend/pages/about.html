@@ -1,0 +1,115 @@
+<!-- Enhanced about.html with contact section -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - S-Sphere</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="about-card">
+        <div class="about-header">
+            <h2>About S-Sphere</h2>
+            <p>Version 1.0.0 | Connect, Share, Inspire</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-section">
+                <i class="fas fa-photo-video"></i>
+                <h3>Photo & Video Sharing</h3>
+                <p>Share photos and videos (30-60 seconds) with your friends. Express yourself creatively!</p>
+            </div>
+            <div class="about-section">
+                <i class="fas fa-comments"></i>
+                <h3>Private Messaging</h3>
+                <p>Connect with friends through private messages. Have meaningful conversations in real-time with media sharing support.</p>
+            </div>
+            <div class="about-section">
+                <i class="fas fa-heart"></i>
+                <h3>Like & Interact</h3>
+                <p>Show appreciation for content you love. Like posts and engage with your community.</p>
+            </div>
+            <div class="about-section">
+                <i class="fas fa-users"></i>
+                <h3>Follow Friends</h3>
+                <p>Build your network by following friends and creators. Stay updated with their latest content.</p>
+            </div>
+            <div class="about-section">
+                <i class="fas fa-bolt"></i>
+                <h3>Real-time Features</h3>
+                <p>Experience real-time messaging with online status indicators and instant notifications.</p>
+            </div>
+            <div class="about-section">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure & Private</h3>
+                <p>Your data is protected with secure authentication and encrypted connections.</p>
+            </div>
+        </div>
+        
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" id="userCount">50+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-image"></i>
+                <div class="stat-number" id="postCount">100+</div>
+                <div class="stat-label">Posts Shared</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-comment-dots"></i>
+                <div class="stat-number" id="messageCount">50+</div>
+                <div class="stat-label">Messages Sent</div>
+            </div>
+        </div>
+        
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h4><i class="fas fa-envelope"></i> Get in Touch</h4>
+            <p>Have questions or feedback? We'd love to hear from you!</p>
+            <div class="contact-buttons">
+                <button class="contact-btn" onclick="window.location.href='mailto:support@socialconnect.com'">
+                    <i class="fas fa-envelope"></i> Email Us
+                </button>
+                <button class="contact-btn" onclick="window.parent.showFeedbackModal()">
+                    <i class="fas fa-comment"></i> Send Feedback
+                </button>
+            </div>
+        </div>
+        
+        <div class="about-footer">
+            <div class="social-links">
+                <h4><i class="fas fa-share-alt"></i> Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="https://t.me/yourusername" target="_blank" class="social-link telegram" title="Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span class="social-label">Telegram</span>
+                    </a>
+                    <a href="https://wa.me/1234567890" target="_blank" class="social-link whatsapp" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span class="social-label">WhatsApp</span>
+                    </a>
+                    <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link linkedin" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                        <span class="social-label">LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/yourusername" target="_blank" class="social-link github" title="GitHub">
+                        <i class="fab fa-github"></i>
+                        <span class="social-label">GitHub</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 S-Sphere | Made with <i class="fas fa-heart" style="color: #ff4757;"></i> for creators</p>
+                <p class="developer-credit">Developed by <strong>Nigam Yadav</strong></p>
+            </div>
+        </div>
+    </div>
+    <script src="/js/about.js"></script>
+</body>
+</html>

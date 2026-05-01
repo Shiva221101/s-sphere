@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Sphere - Dashboard</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <a href="/dashboard" class="logo-link" data-page="feed">
+                    <img src="/assets/logo_ful.png" alt="SocialConnect" class="logo-img" onerror="this.src='https://via.placeholder.com/150x50?text=SC'">
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" data-page="feed">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item" data-page="newpost">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>New Post</span>
+                </div>
+                <div class="nav-item" data-page="explore">
+                    <i class="fas fa-search"></i>
+                    <span>Explore</span>
+                </div>
+                <div class="nav-item" data-page="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </div>
+                <div class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="nav-item" data-page="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-wrapper">
+                <iframe id="pageFrame" src="/pages/feed.html" frameborder="0" style="width: 100%; min-height: 80vh; border: none;"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editProfileForm">
+                <div class="input-group">
+                    <label><i class="fas fa-camera"></i> Profile Picture</label>
+                    <div class="file-upload-wrapper">
+                        <label for="editProfilePic" class="file-upload-btn">
+                            <i class="fas fa-upload"></i> Choose Image
+                        </label>
+                        <input type="file" id="editProfilePic" accept="image/*">
+                        <span id="profilePicName" class="file-name">No file chosen</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="editFullName" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-at"></i> Username</label>
+                    <input type="text" id="editUsername" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-info-circle"></i> Bio</label>
+                    <textarea id="editBio" rows="3" placeholder="Tell us about yourself"></textarea>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Followers/Following Modal -->
+    <div id="followListModal" class="modal">
+        <div class="modal-content follow-list-modal">
+            <div class="modal-header">
+                <h2 id="followListTitle">Followers</h2>
+                <span class="close-follow-modal">&times;</span>
+            </div>
+            <div id="followListContent" class="follow-list-content"></div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - S-Sphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="profile-card">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+            <div id="profileAvatar" class="profile-avatar"></div>
+            <div id="profileActions"></div>
+            <h2 id="profileName"></h2>
+            <p id="profileUsername"></p>
+            <p id="profileBio"></p>
+            <div class="profile-stats">
+                <div class="stat" onclick="window.parent.showFollowersList()">
+                    <strong id="followerCount">0</strong>
+                    <span>Followers</span>
+                </div>
+                <div class="stat" onclick="window.parent.showFollowingList()">
+                    <strong id="followingCount">0</strong>
+                    <span>Following</span>
+                </div>
+                <div class="stat">
+                    <strong id="postCount">0</strong>
+                    <span>Posts</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="userPosts"></div>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - S-Sphere</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="messages-container">
+        <div class="conversations-sidebar">
+            <div class="new-message-header">
+                <button id="newMessageBtn" class="new-message-btn">
+                    <i class="fas fa-plus"></i> New Message
+                </button>
+            </div>
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="chats">
+                    <i class="fas fa-comments"></i> Chats
+                </button>
+                <button class="tab-btn" data-tab="search">
+                    <i class="fas fa-search"></i> Find Users
+                </button>
+                <button class="tab-btn" data-tab="followers">
+                    <i class="fas fa-users"></i> Followers
+                </button>
+            </div>
+            
+            <div id="chatsTab" class="sidebar-tab-content active">
+                <div class="search-messages">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchChats" placeholder="Search conversations...">
+                </div>
+                <div class="conversations-list" id="conversationsList">
+                    <div class="loading">Loading conversations...</div>
+                </div>
+            </div>
+            
+            <div id="searchTab" class="sidebar-tab-content">
+                <div class="search-messages">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchAllUsers" placeholder="Search all users by name or username...">
+                </div>
+                <div class="search-users-list" id="allUsersList">
+                    <div class="loading-message">Type to search for users...</div>
+                </div>
+            </div>
+            
+            <div id="followersTab" class="sidebar-tab-content">
+                <div class="search-messages">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchFollowers" placeholder="Search followers...">
+                </div>
+                <div class="followers-list" id="followersList">
+                    <div class="loading">Loading followers...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-area" id="chatArea" style="display: none;">
+            <div class="chat-header" id="chatHeader"></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-wrapper">
+                <div class="chat-input-actions">
+                    <label for="messageMedia" class="media-upload-btn">
+                        <i class="fas fa-image"></i>
+                        <i class="fas fa-video"></i>
+                        <input type="file" id="messageMedia" accept="image/*,video/*" style="display: none;">
+                    </label>
+                    <div class="media-preview" id="messageMediaPreview" style="display: none;">
+                        <div id="previewContent"></div>
+                        <button id="cancelMediaBtn" class="cancel-media-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type a message...">
+                    <button id="sendMessageBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="empty-chat" id="emptyChat">
+            <i class="fas fa-comments"></i>
+            <h3>Select a conversation</h3>
+            <p>Choose a friend to start messaging, or click "New Message" to find users</p>
+        </div>
+    </div>
+    
+    <!-- New Message Modal -->
+    <div id="newMessageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-envelope"></i> New Message</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="new-message-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="modalUserSearch" placeholder="Search for users by name or username...">
+            </div>
+            <div id="modalSearchResults" class="modal-search-results"></div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/messages.js"></script>
+</body>
+</html>

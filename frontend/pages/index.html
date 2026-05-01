@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Sphere - Login/Signup</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>S-Sphere</h1>
+                <p>Connect with the world</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <input type="email" id="loginEmail" placeholder="Email address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <div class="forgot-password-link">
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgotPasswordForm" class="auth-form" style="display: none;">
+                <div class="back-to-login">
+                    <a href="#" id="backToLoginLink"><i class="fas fa-arrow-left"></i> Back to Login</a>
+                </div>
+                <h3 style="text-align: center; margin-bottom: 20px;">Reset Password</h3>
+                <div class="input-group">
+                    <input type="email" id="resetEmail" placeholder="Enter your email address" required>
+                </div>
+                <button type="button" id="sendResetOtpBtn" class="auth-btn">Send Reset OTP</button>
+                <div id="resetOtpSection" style="display: none; margin-top: 20px;">
+                    <div class="input-group">
+                        <input type="text" id="resetOtpCode" placeholder="Enter OTP" maxlength="4">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="newPassword" placeholder="New Password" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="confirmPassword" placeholder="Confirm New Password" required>
+                    </div>
+                    <button type="button" id="resetPasswordBtn" class="auth-btn">Reset Password</button>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="input-group">
+                    <input type="email" id="signupEmail" placeholder="Email address" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="signupUsername" placeholder="Username (unique)" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="signupFullName" placeholder="Full Name (optional)">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="signupBio" placeholder="Bio (optional)" rows="2"></textarea>
+                </div>
+                <div class="otp-section" id="otpSection" style="display: none;">
+                    <div class="input-group">
+                        <input type="text" id="otpCode" placeholder="Enter OTP" maxlength="4">
+                    </div>
+                </div>
+                <button type="button" id="sendOtpBtn" class="auth-btn secondary">Send OTP</button>
+                <button type="submit" id="verifySignupBtn" class="auth-btn" style="display: none;">Verify & Sign Up</button>
+            </form>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>
